@@ -1,0 +1,68 @@
+/* اقتراحات — suggestion box for the Level 2 question bank */
+
+.qb-suggest { margin: 26px 0 0; }
+
+.qb-suggest-card {
+    position: relative;
+    overflow: hidden;
+    padding: 18px 18px 16px;
+    border-radius: var(--radius, 18px);
+    border: 1px solid var(--line, #e6e3ee);
+    background: linear-gradient(135deg, rgba(109, 63, 242, .10), rgba(224, 71, 154, .10) 55%, rgba(18, 165, 148, .10));
+    box-shadow: var(--shadow, 0 8px 28px rgba(30, 24, 60, .08));
+}
+
+.qb-suggest-glow {
+    position: absolute; inset-inline-start: -30px; top: -40px; width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(109, 63, 242, .35), transparent 65%);
+    pointer-events: none;
+}
+
+.qb-suggest-title {
+    position: relative; margin: 0;
+    font-weight: 700; font-size: 17.5px; line-height: 1.6; letter-spacing: -.01em;
+    color: var(--ink, #14161c);
+}
+
+.qb-suggest-sub {
+    position: relative; margin: 6px 0 14px;
+    font-size: 13.5px; line-height: 1.8; color: var(--ink-2, #4a5060);
+}
+
+.qb-suggest-input {
+    position: relative; display: block; width: 100%; min-height: 132px; resize: vertical;
+    padding: 12px 14px; border-radius: 14px;
+    border: 1px solid var(--line, #e6e3ee);
+    background: var(--soft, #f6f4fb);
+    color: var(--ink, #14161c);
+    font: inherit; font-size: 14px; line-height: 1.8;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.qb-suggest-input::placeholder { color: var(--ink-3, #6d7486); }
+.qb-suggest-input:focus {
+    outline: none;
+    border-color: var(--accent, #6d3ff2);
+    box-shadow: 0 0 0 3px rgba(109, 63, 242, .14);
+}
+
+.qb-suggest-actions {
+    position: relative; display: flex; align-items: center; gap: 10px;
+    flex-wrap: wrap; margin-top: 12px; justify-content: flex-end;
+}
+.qb-suggest-btn { gap: 7px; font-family: inherit; }
+.qb-suggest-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.qb-suggest-btn[disabled] { opacity: .6; cursor: progress; transform: none; filter: none; }
+
+.qb-suggest-msg {
+    position: relative; margin: 10px 0 0; min-height: 0;
+    font-size: 12.5px; line-height: 1.7; color: var(--ink-2, #4a5060);
+}
+.qb-suggest-msg.is-ok { color: var(--good, #12855b); font-weight: 600; }
+.qb-suggest-msg.is-err { color: var(--bad, #cf2f4b); font-weight: 600; }
+
+@media (max-width: 520px) {
+    .qb-suggest-card { padding: 16px 14px; }
+    .qb-suggest-input { min-height: 118px; }
+    .qb-suggest-actions { display: block; }
+    .qb-suggest-btn { width: 100%; }
+}
