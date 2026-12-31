@@ -1,0 +1,166 @@
+/* شهادة إتمام + تحدَّ صاحبك — Level 2 question bank */
+
+/* Playfair Display (SIL Open Font License 1.1) — used for the credit line
+   in the certificate image, so it looks the same on every device. */
+@font-face {
+    font-family: "Playfair Display";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("./playfair-400.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Playfair Display";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("./playfair-italic-400.woff2") format("woff2");
+}
+
+/* ── the block under a result / on the subject page ─────────────────────── */
+
+.qb-awards { margin: 16px 0 0; }
+
+.qb-awards-card {
+    position: relative;
+    overflow: hidden;
+    padding: 18px 18px 16px;
+    border-radius: var(--radius, 18px);
+    border: 1px solid var(--line, #e6e3ee);
+    background: linear-gradient(135deg, rgba(109, 63, 242, .12), rgba(224, 71, 154, .12) 55%, rgba(18, 165, 148, .12));
+    box-shadow: var(--shadow, 0 8px 28px rgba(30, 24, 60, .08));
+}
+
+.qb-awards-glow {
+    position: absolute; inset-inline-start: -34px; top: -46px; width: 128px; height: 128px;
+    background: radial-gradient(circle, rgba(109, 63, 242, .38), transparent 65%);
+    pointer-events: none;
+}
+
+.qb-awards-head { position: relative; display: flex; gap: 12px; align-items: flex-start; }
+
+.qb-awards-icon {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent, #6d3ff2), var(--accent-2, #e0479a));
+    color: #fff; box-shadow: 0 8px 18px rgba(109, 63, 242, .28);
+}
+.qb-awards-icon svg { width: 21px; height: 21px; }
+
+.qb-awards-title {
+    margin: 0; font-weight: 700; font-size: 16.5px; line-height: 1.6; letter-spacing: -.01em;
+    color: var(--ink, #14161c);
+}
+.qb-awards-sub {
+    margin: 4px 0 0; font-size: 13px; line-height: 1.75; color: var(--ink-2, #4a5060);
+}
+.qb-awards-score {
+    margin: 8px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3, #6d7486);
+}
+
+.qb-awards-actions {
+    position: relative; display: flex; align-items: center; gap: 10px;
+    flex-wrap: wrap; margin-top: 14px;
+}
+.qb-awards-actions .qb-cta { font-family: inherit; }
+
+/* ── modal ──────────────────────────────────────────────────────────────── */
+
+.qb-awards-root { position: relative; z-index: 9000; }
+
+.qb-awards-overlay {
+    position: fixed; inset: 0; z-index: 9000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px;
+    background: rgba(12, 10, 24, .55);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    animation: qbAwardsFade .18s ease-out;
+    overflow-y: auto;
+}
+
+@keyframes qbAwardsFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes qbAwardsRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.qb-awards-modal {
+    position: relative;
+    width: 100%; max-width: 520px; margin: auto;
+    padding: 20px 18px 18px;
+    border-radius: 22px;
+    border: 1px solid var(--line, #e6e3ee);
+    background: var(--card, #fff);
+    color: var(--ink, #14161c);
+    box-shadow: 0 24px 60px rgba(12, 10, 24, .32);
+    font-family: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.9;
+    animation: qbAwardsRise .22s ease-out;
+}
+.qb-awards-modal.is-wide { max-width: 780px; }
+
+.qb-awards-modal h2 {
+    margin: 0 0 6px; font-size: 18px; font-weight: 700; letter-spacing: -.01em;
+}
+.qb-awards-modal p.qb-awards-lead {
+    margin: 0 0 14px; font-size: 13.5px; line-height: 1.8; color: var(--ink-2, #4a5060);
+}
+
+.qb-awards-close {
+    position: absolute; inset-inline-end: 12px; top: 12px;
+    width: 32px; height: 32px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line, #e6e3ee); background: var(--soft, #f6f4fb);
+    color: var(--ink-2, #4a5060); font-size: 16px; line-height: 1; cursor: pointer;
+}
+.qb-awards-close:hover { color: var(--accent, #6d3ff2); border-color: var(--accent, #6d3ff2); }
+
+.qb-awards-label {
+    display: block; margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: var(--ink-2, #4a5060);
+}
+
+.qb-awards-input {
+    display: block; width: 100%; padding: 11px 13px;
+    border-radius: 13px; border: 1px solid var(--line, #e6e3ee);
+    background: var(--soft, #f6f4fb); color: var(--ink, #14161c);
+    font: inherit; font-size: 14px; line-height: 1.7;
+}
+.qb-awards-input:focus {
+    outline: none; border-color: var(--accent, #6d3ff2);
+    box-shadow: 0 0 0 3px rgba(109, 63, 242, .14);
+}
+.qb-awards-input.is-link { font-size: 12.5px; direction: ltr; text-align: left; }
+
+.qb-awards-note { margin: 8px 0 0; font-size: 12px; line-height: 1.7; color: var(--ink-3, #6d7486); }
+.qb-awards-msg { margin: 10px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-2, #4a5060); }
+.qb-awards-msg.is-ok { color: var(--good, #12855b); }
+.qb-awards-msg.is-err { color: var(--bad, #cf2f4b); }
+
+.qb-awards-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.qb-awards-row > .qb-btn { flex: 1 1 auto; }
+
+.qb-awards-preview {
+    display: block; width: 100%; height: auto; margin: 4px 0 0;
+    border-radius: 14px; border: 1px solid var(--line, #e6e3ee);
+    box-shadow: 0 12px 30px rgba(12, 10, 24, .18);
+    background: #fff;
+}
+
+@media (max-width: 520px) {
+    .qb-awards-card { padding: 16px 14px; }
+    .qb-awards-actions { display: block; }
+    .qb-awards-actions .qb-cta { width: 100%; margin-bottom: 10px; }
+    .qb-awards-overlay { padding: 12px; align-items: flex-start; }
+    .qb-awards-modal { padding: 18px 14px 16px; border-radius: 18px; }
+    .qb-awards-row { display: block; }
+    .qb-awards-row > .qb-btn { width: 100%; margin-bottom: 10px; }
+}
+
+/* keyboard focus inside the dialogs, without the default black ring */
+.qb-awards-modal .qb-btn:focus-visible,
+.qb-awards-modal .qb-cta:focus-visible,
+.qb-awards-modal .qb-awards-close:focus-visible,
+.qb-awards-modal .qb-awards-input:focus-visible {
+    outline: 2px solid var(--accent, #6d3ff2);
+    outline-offset: 2px;
+}
+.qb-awards-modal .qb-btn:focus:not(:focus-visible),
+.qb-awards-modal .qb-cta:focus:not(:focus-visible) { outline: none; }
