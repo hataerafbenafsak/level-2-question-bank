@@ -10,6 +10,9 @@
     var draft = '';
     var sending = false;
 
+    var COOLDOWN_MS = 60 * 1000;
+    var COOLDOWN_KEY = 'qbsuggest_last_sent';
+
     function browserLabel() {
         var ua = navigator.userAgent || '';
         var name = 'متصفح غير معروف';
@@ -57,6 +60,14 @@
         input.setAttribute('aria-label', 'اقتراحك');
         input.addEventListener('input', function () { draft = input.value; });
 
+        var hp = document.createElement('input');
+        hp.className = 'qb-suggest-hp';
+        hp.type = 'text';
+        hp.name = 'website';
+        hp.tabIndex = -1;
+        hp.autocomplete = 'off';
+        hp.setAttribute('aria-hidden', 'true');
+
         var actions = document.createElement('div');
         actions.className = 'qb-suggest-actions';
 
@@ -83,14 +94,23 @@
                 input.focus();
                 return;
             }
+
+            var last = Number(window.localStorage.getItem(COOLDOWN_KEY) || 0);
+            var wait = COOLDOWN_MS - (Date.now() - last);
+            if (wait > 0) {
+                say('استنى ' + Math.ceil(wait / 1000) + ' ثانية قبل ما تبعت تاني.', 'is-err');
+                return;
+            }
             sending = true;
             btn.disabled = true;
             say('بيتبعت…', '');
 
             var payload = {
+                type: 'suggestion',
                 suggestion: text,
                 page: location.href,
-                browser: browserLabel()
+                browser: browserLabel(),
+                hp: hp.value || ''
             };
 
             fetch(ENDPOINT, {
@@ -105,6 +125,7 @@
                 if (body && body.indexOf('"ok":true') !== -1) {
                     draft = '';
                     input.value = '';
+                    window.localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
                     say('تم الإرسال، شكراً! اقتراحك وصل.', 'is-ok');
                 } else {
                     say('الإرسال مارجعش تمام. جرّب تاني بعد شوية.', 'is-err');
@@ -123,6 +144,7 @@
         card.appendChild(title);
         card.appendChild(sub);
         card.appendChild(input);
+        card.appendChild(hp);
         card.appendChild(actions);
         card.appendChild(msg);
         wrap.appendChild(label);

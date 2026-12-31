@@ -1,0 +1,138 @@
+/* زر «في مشكلة في السؤال ده؟» — Level 2 question bank */
+
+.qb-flag {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 12px 0 2px;
+    padding-top: 2px;
+}
+
+.qb-flag-link {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 3px 1px;
+    font: inherit;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink-3, #6d7486);
+    cursor: pointer;
+    border-bottom: 1px dashed rgba(109, 63, 242, .32);
+    transition: color .15s ease, border-color .15s ease;
+}
+.qb-flag-link:hover,
+.qb-flag-link:focus-visible {
+    color: var(--accent, #6d3ff2);
+    border-bottom-color: var(--accent, #6d3ff2);
+    outline: none;
+}
+
+.qb-flag-panel {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 12px 10px;
+    border-radius: 14px;
+    border: 1px solid var(--line, #e6e3ee);
+    background: var(--soft, #f6f4fb);
+    animation: qb-flag-in .18s ease-out;
+}
+
+@keyframes qb-flag-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+}
+
+.qb-flag-note {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 62px;
+    resize: vertical;
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: 1px solid var(--line, #e6e3ee);
+    background: var(--card, #fff);
+    color: var(--ink, #14161c);
+    font: inherit;
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+.qb-flag-note::placeholder { color: var(--ink-3, #6d7486); }
+.qb-flag-note:focus {
+    outline: none;
+    border-color: var(--accent, #6d3ff2);
+    box-shadow: 0 0 0 3px rgba(109, 63, 242, .13);
+}
+
+/* فخ السبام: مخفي عن المستخدم الحقيقي */
+.qb-flag-hp,
+.qb-suggest-hp {
+    position: absolute !important;
+    left: -9999px !important;
+    top: auto !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+}
+
+.qb-flag-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 9px;
+    flex-wrap: wrap;
+}
+
+.qb-flag-send,
+.qb-flag-cancel {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 9px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform .12s ease, opacity .15s ease, background .15s ease;
+}
+.qb-flag-send {
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent, #6d3ff2), #8b5cf6);
+    box-shadow: 0 4px 12px rgba(109, 63, 242, .22);
+}
+.qb-flag-send:hover { transform: translateY(-1px); }
+.qb-flag-send[disabled] { opacity: .6; cursor: progress; transform: none; box-shadow: none; }
+.qb-flag-cancel {
+    color: var(--ink-2, #4a5060);
+    background: transparent;
+    border-color: var(--line, #e6e3ee);
+}
+.qb-flag-cancel:hover { background: rgba(109, 63, 242, .06); }
+
+.qb-flag-msg {
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--ink-2, #4a5060);
+}
+.qb-flag-msg.is-ok { color: var(--good, #12855b); font-weight: 600; }
+.qb-flag-msg.is-err { color: var(--bad, #cf2f4b); font-weight: 600; }
+
+/* في وضع المراجعة، العنصر جوه صندوق فيه خلفية، فالمسافات أصغر */
+.qb-review-item .qb-flag { margin-top: 8px; }
+
+@media (max-width: 520px) {
+    .qb-flag-link { font-size: 12px; }
+    .qb-flag-actions { display: flex; }
+    .qb-flag-send,
+    .qb-flag-cancel { flex: 1 1 auto; }
+    .qb-flag-note { min-height: 58px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .qb-flag-panel { animation: none; }
+}
