@@ -509,3 +509,19 @@ body::after {
 }
 .qb-btn.is-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(109, 63, 242, .34); }
 .qb-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none; }
+
+/* Feedback block: the labels and sentences are English inside an RTL page,
+   so keep each line LTR (label + colon first, sentence reading left to right). */
+.qb-verdict,
+.qb-fbline,
+.qb-ref {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+/* The Arabic lines inside the Translation panel keep their RTL order. */
+.qb-fbline.qb-tr-why {
+  direction: rtl;
+  text-align: right;
+}
